@@ -87,7 +87,7 @@ docker run welidnl/workflow-repo:v1.0
 
 **Image published on Docker Hub**
 
-![Docker Hub repository](images/dockerhub-repo.png)
+![Docker Hub repository](images/dockerhub-repo1.png)
 
 
 ## Technologies used:
