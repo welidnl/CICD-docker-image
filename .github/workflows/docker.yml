@@ -35,6 +35,8 @@ jobs:
           with:
             context: app_node
             push: true
-            tags: ${{ secrets.DOCKERHUB_USERNAME }}/workflow-repo:v1.0
+            tags: |
+             ${{ secrets.DOCKERHUB_USERNAME }}/workflow-repo:latest
+             ${{ secrets.DOCKERHUB_USERNAME }}/workflow-repo:${{ github.sha }}
 
         

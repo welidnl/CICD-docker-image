@@ -41,7 +41,7 @@ The workflow lives at `.github/workflows/docker.yml` and runs as a single `build
 3. **Install dependencies** (`npm ci`) installs the exact versions listed in `package-lock.json`, including ESLint and its config packages.
 4. **Run ESLint** (`npx eslint app_node/`) lints the application code. If any rule fails, the job stops and the image is not built or pushed.
 5. **Log in to Docker Hub** (`docker/login-action@v3`) authenticates using the `DOCKERHUB_USERNAME` and `DOCKERHUB_PAT` secrets, so no credentials are stored in the repository.
-6. **Build and push** (`docker/build-push-action@v6`) builds the image using `app_node` as the build context and pushes it to Docker Hub as `welidnl/workflow-repo:v1.0`.
+6. **Build and push** (`docker/build-push-action@v6`) builds the image using `app_node` as the build context and pushes it to Docker Hub with two tags: `latest` and the commit SHA (`${{ github.sha }}`). The SHA tag links each image to the exact commit it was built from, so every build is traceable and can be rolled back to, and it is never overwritten by later pushes.
 
 **Linting (CI)**
 
